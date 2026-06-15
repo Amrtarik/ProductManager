@@ -1,0 +1,101 @@
+<h2>Register</h2>
+<div class="container my-4 p-3" style="max-width: 10000px;">
+<form [formGroup]="registerForm" (ngSubmit)="submit()">
+
+  <!-- FULL NAME -->
+  <div class="mb-3">
+    <input class="form-control"
+           placeholder="Full Name"
+           formControlName="fullName"
+           [ngClass]="{
+             'is-valid': registerForm.get('fullName')?.valid && (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty),
+             'is-invalid': registerForm.get('fullName')?.invalid && (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty)
+           }">
+
+   @if(registerForm.get('fullName')?.errors?.['required'] && (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty)){
+        <small class="text-danger d-block mt-1">Required</small>
+      }
+      @if(registerForm.get('fullName')?.errors?.['minlength'] && (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty)){
+        <small class="text-danger d-block mt-1">Min 5 chars</small>
+      }
+  </div>
+
+  <!-- EMAIL -->
+  <div class="mb-3">
+    <input class="form-control"
+           placeholder="Email"
+           formControlName="email"
+           [ngClass]="{
+             'is-valid': registerForm.get('email')?.valid && (registerForm.get('email')?.touched || registerForm.get('email')?.dirty),
+             'is-invalid': registerForm.get('email')?.invalid && (registerForm.get('email')?.touched || registerForm.get('email')?.dirty)
+           }">
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="mb-3">
+    <input type="password"
+           class="form-control"
+           placeholder="Password"
+           formControlName="password"
+           [ngClass]="{
+             'is-valid': registerForm.get('password')?.valid && (registerForm.get('password')?.touched || registerForm.get('password')?.dirty),
+             'is-invalid': registerForm.get('password')?.invalid && (registerForm.get('password')?.touched || registerForm.get('password')?.dirty)
+           }">
+  </div>
+
+  <!-- CONFIRM PASSWORD -->
+  <div class="mb-3">
+    <input type="password"
+           class="form-control"
+           placeholder="Confirm Password"
+           formControlName="confirmPassword"
+           [ngClass]="{
+             'is-valid': registerForm.get('confirmPassword')?.valid && (registerForm.get('confirmPassword')?.touched || registerForm.get('confirmPassword')?.dirty),
+             'is-invalid': registerForm.errors?.['mismatch'] && (registerForm.get('confirmPassword')?.touched || registerForm.get('confirmPassword')?.dirty)
+           }">
+
+    @if(registerForm.errors?.['mismatch']){
+      <small class="text-danger">Passwords not match</small>
+    }
+  </div>
+
+  <!-- MOBILES -->
+  <div formArrayName="mobiles" class="mb-3">
+
+    @for(mobile of mobiles.controls; let i = $index; track i){
+
+      <div class="d-flex gap-2 mb-2">
+        <input class="form-control"
+               [formControlName]="i"
+               [ngClass]="{
+                 'is-valid': mobile.valid && (mobile.touched || mobile.dirty),
+                 'is-invalid': mobile.invalid && (mobile.touched || mobile.dirty)
+               }">
+
+        <button type="button" class="btn btn-danger" (click)="removeMobile(i)">
+          Remove
+        </button>
+      </div>
+
+          @if(mobile.errors?.['required'] && (mobile.touched || mobile.dirty)){
+            <small class="text-danger d-block mt-1">Required</small>
+          }
+
+          @if(mobile.errors?.['pattern'] && (mobile.touched || mobile.dirty)){
+            <small class="text-danger d-block mt-1">Invalid mobile</small>
+          }
+
+    }
+
+    <button type="button" class="btn btn-success" (click)="addMobile()">
+      Add Mobile
+    </button>
+
+  </div>
+
+  <!-- BUTTONS -->
+  <button class="btn btn-primary" type="submit">Register</button>
+  <button class="btn btn-secondary" type="button" (click)="reset()">Reset</button>
+
+</form>
+</div>
